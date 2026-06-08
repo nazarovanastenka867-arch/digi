@@ -1,0 +1,938 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>GlobalLingo | Школа иностранных языков</title>
+    <!-- Google Fonts + Font Awesome -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+                /* Дополнительные стили для отзывов, чтобы картинки не ломали вёрстку */
+        .review-author {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-top: 16px;
+        }
+
+        .review-avatar {
+            width: 48px;
+            height: 48px;
+            background: #cbd5e1;
+            border-radius: 50%;
+            flex-shrink: 0;
+            overflow: hidden;
+        }
+
+        .review-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .review-author > div:last-child {
+            flex: 1;
+        }
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #fafbfe;
+            color: #0a1c2f;
+            scroll-behavior: smooth;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 28px;
+        }
+
+        /* header */
+        header {
+            background: white;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(2px);
+            background: rgba(255,255,255,0.98);
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 18px 0;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .logo {
+            font-size: 2rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #1e3c72, #2a5298);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .logo span {
+            background: linear-gradient(135deg, #e65c00, #f9d423);
+            -webkit-background-clip: text;
+            background-clip: text;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 32px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            font-weight: 500;
+            color: #1e293b;
+            transition: 0.2s;
+        }
+
+        .nav-links a:hover {
+            color: #2a5298;
+        }
+
+        .btn-nav {
+            background: #2a5298;
+            color: white;
+            border: none;
+            padding: 10px 24px;
+            border-radius: 40px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .btn-nav:hover {
+            background: #1e3c72;
+            transform: scale(0.97);
+        }
+
+        /* hero */
+        .hero {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            padding: 60px 0 40px;
+            gap: 40px;
+        }
+
+        .hero-left {
+            flex: 1;
+        }
+
+        .hero-badge {
+            background: #e8f0fe;
+            color: #2a5298;
+            display: inline-block;
+            padding: 6px 16px;
+            border-radius: 30px;
+            font-weight: 600;
+            font-size: 0.85rem;
+            margin-bottom: 20px;
+        }
+
+        .hero-left h1 {
+            font-size: 3.3rem;
+            font-weight: 800;
+            line-height: 1.2;
+            margin-bottom: 18px;
+        }
+
+        .hero-left p {
+            font-size: 1.15rem;
+            color: #4a5568;
+            margin-bottom: 32px;
+            max-width: 520px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 18px;
+            flex-wrap: wrap;
+        }
+
+        .btn-primary {
+            background: #2a5298;
+            color: white;
+            border: none;
+            padding: 12px 32px;
+            border-radius: 44px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.2s;
+            box-shadow: 0 8px 18px rgba(42,82,152,0.2);
+        }
+
+        .btn-primary:hover {
+            background: #1e3c72;
+            transform: translateY(-2px);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 1.5px solid #2a5298;
+            padding: 12px 32px;
+            border-radius: 44px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.2s;
+            color: #2a5298;
+        }
+
+        .hero-right {
+            flex: 1;
+            background: linear-gradient(145deg, #eef2ff, #ffffff);
+            border-radius: 54px;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .hero-right i {
+            font-size: 10rem;
+            color: #2a5298;
+            opacity: 0.7;
+        }
+
+        /* секции */
+        .section-title {
+            text-align: center;
+            font-size: 2.3rem;
+            font-weight: 700;
+            margin: 70px 0 18px;
+        }
+
+        .section-desc {
+            text-align: center;
+            color: #64748b;
+            margin-bottom: 48px;
+        }
+
+        /* языковые карточки */
+        .lang-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 24px;
+            justify-content: center;
+            margin-bottom: 60px;
+        }
+
+        .lang-card {
+            background: white;
+            border-radius: 28px;
+            padding: 24px;
+            width: 300px;
+            box-shadow: 0 12px 28px rgba(0,0,0,0.08);
+            transition: 0.25s;
+            text-align: center;
+            cursor: pointer;
+            border: 1px solid #e2e8f0;
+        }
+
+        .lang-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 35px rgba(0,0,0,0.12);
+            border-color: #2a5298;
+        }
+
+        .lang-flag {
+            font-size: 3rem;
+            margin-bottom: 12px;
+        }
+
+        .lang-card h3 {
+            font-size: 1.6rem;
+            margin-bottom: 12px;
+        }
+
+        .level-badges {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            justify-content: center;
+            margin: 12px 0;
+        }
+
+        .level {
+            background: #eef2ff;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: #2a5298;
+        }
+
+        .price-tag {
+            font-weight: 800;
+            font-size: 1.4rem;
+            color: #1e3c72;
+            margin: 12px 0;
+        }
+
+        /* преподаватели */
+        .teachers-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 32px;
+            justify-content: center;
+            margin-bottom: 60px;
+        }
+
+        .teacher-card {
+            background: white;
+            border-radius: 32px;
+            padding: 24px;
+            width: 260px;
+            text-align: center;
+            box-shadow: 0 12px 24px rgba(0,0,0,0.06);
+            transition: 0.2s;
+        }
+
+        .teacher-card:hover {
+            transform: translateY(-4px);
+        }
+
+        .teacher-avatar {
+            width: 120px;
+            height: 120px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            border-radius: 60px;
+            margin: 0 auto 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            color: white;
+        }
+
+        .teacher-card h4 {
+            font-size: 1.3rem;
+            margin-bottom: 6px;
+        }
+
+        .teacher-lang {
+            color: #2a5298;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        /* отзывы */
+        .reviews-slider {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 28px;
+            justify-content: center;
+            margin-bottom: 60px;
+        }
+
+        .review-card {
+            background: white;
+            border-radius: 28px;
+            padding: 28px;
+            width: 320px;
+            box-shadow: 0 12px 24px rgba(0,0,0,0.05);
+            border: 1px solid #edf2f7;
+        }
+
+        .review-stars {
+            color: #fbbf24;
+            margin-bottom: 12px;
+            font-size: 1.2rem;
+        }
+
+        .review-text {
+            font-style: italic;
+            color: #334155;
+            margin-bottom: 16px;
+            line-height: 1.5;
+        }
+
+        .review-author {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .review-avatar {
+            width: 48px;
+            height: 48px;
+            background: #cbd5e1;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+        }
+
+        /* форма */
+        .form-block {
+            background: linear-gradient(135deg, #1e3c72, #2a5298);
+            border-radius: 44px;
+            padding: 56px 40px;
+            margin: 50px 0 80px;
+            color: white;
+            text-align: center;
+        }
+
+        .form-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            justify-content: center;
+            margin-top: 40px;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .form-row input, .form-row select {
+            padding: 14px 18px;
+            border-radius: 60px;
+            border: none;
+            flex: 1;
+            min-width: 200px;
+            font-size: 1rem;
+        }
+
+        .form-row button {
+            background: #f9d423;
+            border: none;
+            padding: 0 32px;
+            border-radius: 60px;
+            font-weight: 700;
+            cursor: pointer;
+            color: #1e3c72;
+        }
+
+        #formMessage {
+            margin-top: 24px;
+            font-weight: 500;
+            background: rgba(255,255,255,0.2);
+            display: inline-block;
+            padding: 8px 24px;
+            border-radius: 50px;
+        }
+
+        /* ================= НОВЫЙ ФУТЕР (ПОДВАЛ) ================= */
+        footer {
+            background: #0f172a;
+            color: #cbd5e1;
+            padding: 60px 0 30px;
+            margin-top: 40px;
+        }
+
+        .footer-content {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 40px;
+            margin-bottom: 50px;
+        }
+
+        .footer-col {
+            flex: 1;
+            min-width: 200px;
+        }
+
+        .footer-col h4 {
+            color: white;
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        .footer-col h4::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 40px;
+            height: 2px;
+            background: #f9d423;
+        }
+
+        .footer-col p {
+            line-height: 1.6;
+            margin-bottom: 12px;
+        }
+
+        .footer-col ul {
+            list-style: none;
+        }
+
+        .footer-col ul li {
+            margin-bottom: 12px;
+        }
+
+        .footer-col ul li a {
+            color: #cbd5e1;
+            text-decoration: none;
+            transition: 0.2s;
+        }
+
+        .footer-col ul li a:hover {
+            color: #f9d423;
+            padding-left: 5px;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 16px;
+            margin-top: 20px;
+        }
+
+        .social-links a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            color: white;
+            font-size: 1.2rem;
+            transition: 0.2s;
+        }
+
+        .social-links a:hover {
+            background: #f9d423;
+            color: #0f172a;
+            transform: translateY(-3px);
+        }
+
+        .contact-info i {
+            width: 30px;
+            margin-right: 10px;
+            color: #f9d423;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255,255,255,0.1);
+            padding-top: 30px;
+            text-align: center;
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 15px;
+            font-size: 0.85rem;
+        }
+
+        .footer-bottom a {
+            color: #cbd5e1;
+            text-decoration: none;
+        }
+
+        .footer-bottom a:hover {
+            color: #f9d423;
+        }
+
+        .back-to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: #2a5298;
+            color: white;
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+            transition: 0.2s;
+            z-index: 99;
+        }
+
+        .back-to-top:hover {
+            background: #f9d423;
+            color: #0f172a;
+            transform: translateY(-3px);
+        }
+
+        @media (max-width: 800px) {
+            .hero-left h1 {
+                font-size: 2.3rem;
+            }
+            .navbar {
+                flex-direction: column;
+            }
+            .footer-content {
+                flex-direction: column;
+                text-align: center;
+            }
+            .footer-col h4::after {
+                left: 50%;
+                transform: translateX(-50%);
+            }
+            .social-links {
+                justify-content: center;
+            }
+            .footer-bottom {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="container">
+        <div class="navbar">
+            <div class="logo">Global<span>Lingo</span></div>
+            <ul class="nav-links">
+                <li><a href="#home">Главная</a></li>
+                <li><a href="#languages">Языки</a></li>
+                <li><a href="#teachers">Преподаватели</a></li>
+                <li><a href="#reviews">Отзывы</a></li>
+                <li><a href="#contact">Запись</a></li>
+            </ul>
+            <button class="btn-nav" id="contactNavBtn">📞 Записаться</button>
+        </div>
+    </div>
+</header>
+
+<main>
+    <!-- Hero -->
+    <section id="home">
+        <div class="container">
+            <div class="hero">
+                <div class="hero-left">
+                    <div class="hero-badge">🏆 ТОП-1 школа 2026</div>
+                    <h1>Открой мир <br>с новым языком</h1>
+                    <p>6 языков, опытные преподаватели-носители, гибкие уровни от A1 до C1. Индивидуальный подход и международные сертификаты.</p>
+                    <div class="hero-buttons">
+                        <button class="btn-primary" id="startBtn">🔥 Попробовать бесплатно</button>
+                        <button class="btn-outline" id="catalogBtn">📖 Выбрать курс</button>
+                    </div>
+                </div>
+                <div class="hero-right">
+                    <i class="fas fa-globe-americas"></i>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Языки -->
+    <section id="languages">
+        <div class="container">
+            <h2 class="section-title">🌍 Языки и уровни</h2>
+            <div class="section-desc">Выберите язык — мы подберём программу под ваш уровень</div>
+            <div class="lang-grid" id="langGrid">
+                <div class="lang-card" data-lang="Английский">
+                    <div class="lang-flag">🇬🇧</div>
+                    <h3>Английский</h3>
+                    <div class="level-badges"><span class="level">A1</span><span class="level">A2</span><span class="level">B1</span><span class="level">B2</span><span class="level">C1</span></div>
+                    <div class="price-tag">от 5900 ₽/мес</div>
+                    <button class="btn-outline enrollLangBtn">Записаться</button>
+                </div>
+                <div class="lang-card" data-lang="Немецкий">
+                    <div class="lang-flag">🇩🇪</div>
+                    <h3>Немецкий</h3>
+                    <div class="level-badges"><span class="level">A1</span><span class="level">A2</span><span class="level">B1</span><span class="level">B2</span></div>
+                    <div class="price-tag">от 6200 ₽/мес</div>
+                    <button class="btn-outline enrollLangBtn">Записаться</button>
+                </div>
+                <div class="lang-card" data-lang="Французский">
+                    <div class="lang-flag">🇫🇷</div>
+                    <h3>Французский</h3>
+                    <div class="level-badges"><span class="level">A1</span><span class="level">A2</span><span class="level">B1</span><span class="level">B2</span></div>
+                    <div class="price-tag">от 6200 ₽/мес</div>
+                    <button class="btn-outline enrollLangBtn">Записаться</button>
+                </div>
+                <div class="lang-card" data-lang="Испанский">
+                    <div class="lang-flag">🇪🇸</div>
+                    <h3>Испанский</h3>
+                    <div class="level-badges"><span class="level">A1</span><span class="level">A2</span><span class="level">B1</span><span class="level">B2</span><span class="level">C1</span></div>
+                    <div class="price-tag">от 5900 ₽/мес</div>
+                    <button class="btn-outline enrollLangBtn">Записаться</button>
+                </div>
+                <div class="lang-card" data-lang="Китайский">
+                    <div class="lang-flag">🇨🇳</div>
+                    <h3>Китайский</h3>
+                    <div class="level-badges"><span class="level">HSK1</span><span class="level">HSK2</span><span class="level">HSK3</span><span class="level">HSK4</span></div>
+                    <div class="price-tag">от 7900 ₽/мес</div>
+                    <button class="btn-outline enrollLangBtn">Записаться</button>
+                </div>
+                <div class="lang-card" data-lang="Итальянский">
+                    <div class="lang-flag">🇮🇹</div>
+                    <h3>Итальянский</h3>
+                    <div class="level-badges"><span class="level">A1</span><span class="level">A2</span><span class="level">B1</span><span class="level">B2</span></div>
+                    <div class="price-tag">от 6200 ₽/мес</div>
+                    <button class="btn-outline enrollLangBtn">Записаться</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Преподаватели -->
+    <section id="teachers">
+        <div class="container">
+            <h2 class="section-title">👩‍🏫 Наши преподаватели</h2>
+            <div class="section-desc">Профессионалы с опытом и любовью к своему делу</div>
+            <div class="teachers-grid">
+                <div class="teacher-card">
+                    <div class="teacher-avatar">
+    <img src="C:\Users\Admin\OneDrive\Рабочий стол\диплом\young-.jpg" alt="Екатерина В." style="width: 100%; height: 100%; object-fit: cover; border-radius: 60px;">
+</div>
+                    <h4>Александр Р.</h4>
+                    <div class="teacher-lang">🇬🇧 Английский (C2, IELTS)</div>
+                    <p>Стаж 12 лет, эксперт по подготовке к международным экзаменам.</p>
+                </div>
+                <div class="teacher-card">
+                     <div class="teacher-avatar">
+    <img src="C:\Users\Admin\OneDrive\Рабочий стол\диплом\pretty-.jpg" alt="Екатерина В." style="width: 100%; height: 100%; object-fit: cover; border-radius: 60px;">
+</div>
+                    <h4>Светлана А.</h4>
+                    <div class="teacher-lang">🇩🇪 Немецкий (носитель)</div>
+                    <p>Родом из Берлина, разговорный клуб и деловой немецкий.</p>
+                </div>
+                <div class="teacher-card">
+                     <div class="teacher-avatar">
+    <img src="C:\Users\Admin\OneDrive\Рабочий стол\диплом\png.jpg" alt="Екатерина В." style="width: 100%; height: 100%; object-fit: cover; border-radius: 60px;">
+</div>
+                    <h4>Елена В.</h4>
+                    <div class="teacher-lang">🇪🇸 Испанский + французский</div>
+                    <p>Живой испанский, латиноамериканские идиомы.</p>
+                </div>
+                <div class="teacher-card">
+                     <div class="teacher-avatar">
+    <img src="C:\Users\Admin\OneDrive\Рабочий стол\диплом\ist.jpg" alt="Екатерина В." style="width: 100%; height: 100%; object-fit: cover; border-radius: 60px;">
+</div>
+                    <h4>Никита С.</h4>
+                    <div class="teacher-lang">🇨🇳 Китайский (носитель)</div>
+                    <p>Иероглифика и живое общение с первого урока.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Отзывы (исправленная версия с поддержкой картинок) -->
+<section id="reviews">
+    <div class="container">
+        <h2 class="section-title">💬 Отзывы учеников</h2>
+        <div class="section-desc">Более 2000 довольных студентов</div>
+        <div class="reviews-slider">
+            <div class="review-card">
+                <div class="review-stars">★★★★★</div>
+                <div class="review-text">“За полгода с нуля до B1 по английскому! Отдельное спасибо Саше. Занятия проходят очень динамично, интерактивные материалы.”</div>
+                <div class="review-author">
+                    <div class="review-avatar">
+                        <img src="C:\Users\Admin\OneDrive\Рабочий стол\диплом\brunette-.jpg" alt="Анна С." style="width: 48px; height: 48px; object-fit: cover; border-radius: 50%;">
+                    </div>
+                    <div><strong>Анна С.</strong><br>Английский B1</div>
+                </div>
+            </div>
+            <div class="review-card">
+                <div class="review-stars">★★★★★</div>
+                <div class="review-text">“Немецкий с Светланой — это нереальный прогресс. Он настоящий носитель, но говорит очень понятно. Сдал Goethe B2!”</div>
+                <div class="review-author">
+                    <div class="review-avatar">
+                        <img src="C:\Users\Admin\OneDrive\Рабочий стол\диплом\i.jpg" alt="Игорь К." style="width: 48px; height: 48px; object-fit: cover; border-radius: 50%;">
+                    </div>
+                    <div><strong>Игорь К.</strong><br>Немецкий B2</div>
+                </div>
+            </div>
+            <div class="review-card">
+                <div class="review-stars">★★★★★</div>
+                <div class="review-text">“Китайский перестал быть страшным. Никита объясняет тона и иероглифику через ассоциации. Очень довольна!”</div>
+                <div class="review-author">
+                    <div class="review-avatar">
+                        <img src="C:\Users\Admin\OneDrive\Рабочий стол\диплом\istoc.jpg" alt="Мария Д." style="width: 48px; height: 48px; object-fit: cover; border-radius: 50%;">
+                    </div>
+                    <div><strong>Мария Д.</strong><br>Китайский HSK2</div>
+                </div>
+            </div>
+            <div class="review-card">
+                <div class="review-stars">★★★★☆</div>
+                <div class="review-text">“Испанский с Еленой — огонь! Много speaking, живой язык. Группа дружная, всем рекомендую.”</div>
+                <div class="review-author">
+                    <div class="review-avatar">
+                        <img src="C:\Users\Admin\OneDrive\Рабочий стол\диплом\Эля.jpg" alt="Эльвира Э." style="width: 48px; height: 48px; object-fit: cover; border-radius: 50%;">
+                    </div>
+                    <div><strong>Эльвира Э.</strong><br>Испанский A2</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+    <!-- Форма -->
+    <div class="container" id="contact">
+        <div class="form-block">
+            <h2>📝 Запишитесь на пробный урок</h2>
+            <p>После заявки мы подберём преподавателя и уровень</p>
+            <div class="form-row">
+                <input type="text" id="userName" placeholder="Ваше имя">
+                <input type="tel" id="userPhone" placeholder="Телефон">
+                <select id="courseSelect">
+                    <option value="Английский">Английский (любой уровень)</option>
+                    <option value="Немецкий">Немецкий</option>
+                    <option value="Французский">Французский</option>
+                    <option value="Испанский">Испанский</option>
+                    <option value="Китайский">Китайский</option>
+                    <option value="Итальянский">Итальянский</option>
+                </select>
+                <button id="submitFormBtn">✉️ Отправить</button>
+            </div>
+            <div id="formMessage"></div>
+        </div>
+    </div>
+</main>
+
+<!-- ================= НОВЫЙ ФУТЕР (ПОДВАЛ САЙТА) ================= -->
+<footer>
+    <div class="container">
+        <div class="footer-content">
+            <!-- Колонка 1: О школе -->
+            <div class="footer-col">
+                <h4>GlobalLingo</h4>
+                <p>Современная школа иностранных языков с индивидуальным подходом. Учим говорить свободно с 2015 года.</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-telegram"></i></a>
+                    <a href="#"><i class="fab fa-whatsapp"></i></a>
+                    <a href="#"><i class="fab fa-vk"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+
+            <!-- Колонка 2: Навигация -->
+            <div class="footer-col">
+                <h4>Меню</h4>
+                <ul>
+                    <li><a href="#home">Главная</a></li>
+                    <li><a href="#languages">Языки и уровни</a></li>
+                    <li><a href="#teachers">Преподаватели</a></li>
+                    <li><a href="#reviews">Отзывы</a></li>
+                    <li><a href="#contact">Запись на урок</a></li>
+                </ul>
+            </div>
+
+            <!-- Колонка 3: Контакты -->
+            <div class="footer-col">
+                <h4>Контакты</h4>
+                <div class="contact-info">
+                    <p><i class="fas fa-phone"></i> +7 (999) 123-45-67</p>
+                    <p><i class="fas fa-envelope"></i> info@globallingo.ru</p>
+                    <p><i class="fas fa-map-marker-alt"></i> г. Москва, ул. Тверская, 15</p>
+                    <p><i class="fas fa-clock"></i> Пн-Сб: 9:00 - 21:00</p>
+                </div>
+            </div>
+
+            <!-- Колонка 4: Режим работы и рассылка -->
+            <div class="footer-col">
+                <h4>Полезное</h4>
+                <ul>
+                    <li><a href="#">Политика конфиденциальности</a></li>
+                    <li><a href="#">Договор оферты</a></li>
+                    <li><a href="#">Часто задаваемые вопросы</a></li>
+                    <li><a href="#">Сертификаты и лицензии</a></li>
+                    <li><a href="#">Вакансии</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Нижняя часть футера (копирайт и доп. ссылки) -->
+        <div class="footer-bottom">
+            <div>© 2026 GlobalLingo. Все права защищены.</div>
+            <div>
+                <a href="#">Карта сайта</a> | 
+                <a href="#">Пользовательское соглашение</a> | 
+                <a href="#">Обратная связь</a>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<!-- Кнопка "Наверх" -->
+<div class="back-to-top" id="backToTop">
+    <i class="fas fa-arrow-up"></i>
+</div>
+
+<script>
+    // кликабельные карточки языков
+    const enrollBtns = document.querySelectorAll('.enrollLangBtn');
+    enrollBtns.forEach(btn => {
+        btn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const card = btn.closest('.lang-card');
+            const langName = card.getAttribute('data-lang');
+            const selectField = document.getElementById('courseSelect');
+            if(selectField) {
+                for(let opt of selectField.options) {
+                    if(opt.value.includes(langName) || langName.includes(opt.value)) {
+                        selectField.value = opt.value;
+                        break;
+                    }
+                }
+            }
+            document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
+            const msgDiv = document.getElementById('formMessage');
+            msgDiv.innerHTML = `✨ Вы выбрали ${langName}. Оставьте контакты для записи! ✨`;
+            msgDiv.style.background = "#f9d423";
+            msgDiv.style.color = "#1e3c72";
+            setTimeout(() => { msgDiv.style.background = "rgba(255,255,255,0.2)"; msgDiv.style.color = "white"; }, 2000);
+        });
+    });
+
+    // форма отправки
+    const submitBtn = document.getElementById('submitFormBtn');
+    const formMsg = document.getElementById('formMessage');
+
+    submitBtn.addEventListener('click', () => {
+        const name = document.getElementById('userName').value.trim();
+        const phone = document.getElementById('userPhone').value.trim();
+        const lang = document.getElementById('courseSelect').value;
+        if(!name || !phone) {
+            formMsg.innerHTML = '❌ Укажите имя и телефон для связи!';
+            formMsg.style.background = "#dc2626";
+            setTimeout(() => { formMsg.style.background = "rgba(255,255,255,0.2)"; }, 2500);
+            return;
+        }
+        formMsg.innerHTML = `✅ ${name}, спасибо! Мы свяжемся с вами по номеру ${phone} по курсу "${lang}". Ждите звонка!`;
+        formMsg.style.background = "#22c55e";
+        document.getElementById('userName').value = '';
+        document.getElementById('userPhone').value = '';
+        setTimeout(() => { formMsg.innerHTML = ''; formMsg.style.background = "rgba(255,255,255,0.2)"; }, 5000);
+    });
+
+    // навигация
+    document.getElementById('startBtn')?.addEventListener('click', () => document.getElementById('contact').scrollIntoView({ behavior: 'smooth' }));
+    document.getElementById('catalogBtn')?.addEventListener('click', () => document.getElementById('languages').scrollIntoView({ behavior: 'smooth' }));
+    document.getElementById('contactNavBtn')?.addEventListener('click', () => document.getElementById('contact').scrollIntoView({ behavior: 'smooth' }));
+
+    // кнопка "Наверх"
+    const backToTop = document.getElementById('backToTop');
+    backToTop.addEventListener('click', () => {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    // показываем/скрываем кнопку "Наверх" при скролле
+    window.addEventListener('scroll', () => {
+        if(window.scrollY > 300) {
+            backToTop.style.display = 'flex';
+        } else {
+            backToTop.style.display = 'flex'; // всегда показываем для удобства, но можно скрывать
+        }
+    });
+</script>
+</body>
+</html>
